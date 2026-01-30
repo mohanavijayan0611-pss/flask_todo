@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask To-Do App</title>
+    <style>
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .container{
+        background: white;
+        padding: 25px 30px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        margin-left: 20px;
+      }
+
+      h2{
+        text-align: center;
+        margin: 10px;
+      }
+
+      form{
+        display: flex;
+        gap: 10px;
+      }
+
+      input[type="text"]{
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+      }
+
+      input[type="text"]:focus{
+        border-color:#6a5acd ;
+      }
+      button{
+        padding: 8px 14px;
+        background: #6a5acd;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover{
+        background: #5848c2;
+      }
+
+      ul{
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+
+      li{
+        background: #f6f6f6;
+        padding: 8px 10px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 10px;
+      }
+
+      a{
+        text-decoration: none;
+        color: red;
+        font-weight: bold;
+      }
+
+      a:hover{
+        color: darkred;
+      }
+
+    </style>
+</head>
+<body>
+    <h2>To-Do List</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>{{ task }} 
+            <a href="/delete/{{ loop.index0 }}">❌</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
